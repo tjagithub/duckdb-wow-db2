@@ -1,0 +1,58 @@
+# name: test/sql/read_db2.test
+# description: read_db2 arguments, errors, the replacement scan and the db2_definitions setting
+# group: [wow_db2]
+
+require wow_db2
+
+statement error
+SELECT * FROM read_db2(NULL)
+----
+read_db2: path must not be NULL
+
+statement error
+SELECT * FROM read_db2('test/sql/no_such_file.db2')
+----
+Cannot open file
+
+# A file that is not WDC5 fails at parse time with the path in the message.
+statement error
+SELECT * FROM read_db2('test/sql/read_db2.test')
+----
+read_db2: test/sql/read_db2.test
+
+# The replacement scan claims only .db2 names.
+statement error
+SELECT * FROM not_a_db2_table
+----
+not_a_db2_table
+
+statement error
+SELECT * FROM 'test/sql/missing.db2'
+----
+Cannot open file
+
+query I
+SELECT current_setting('db2_definitions')
+----
+(empty)
+
+statement ok
+SET db2_definitions = 'definitions/'
+
+query I
+SELECT current_setting('db2_definitions')
+----
+definitions/
+
+statement ok
+RESET db2_definitions
+
+query I
+SELECT current_setting('db2_definitions')
+----
+(empty)
+
+query I
+SELECT count(*) FROM duckdb_functions() WHERE function_name = 'read_db2' AND list_contains(categories, 'wow_db2')
+----
+1

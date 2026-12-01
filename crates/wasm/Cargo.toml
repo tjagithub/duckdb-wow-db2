@@ -1,12 +1,12 @@
 [package]
-name = "rusty_quack_wasm"
+name = "wow_db2_wasm"
 version.workspace = true
 edition.workspace = true
 
 [lib]
-name = "rusty_quack"
+name = "wow_db2"
 crate-type = ["staticlib"]
 
 [dependencies]
 duckdb-neo.workspace = true
-rusty_quack_core.workspace = true
+wow_db2_core.workspace = true

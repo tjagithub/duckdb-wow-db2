@@ -1,5 +1,5 @@
 [package]
-name = "rusty_quack_core"
+name = "wow_db2_core"
 version.workspace = true
 edition.workspace = true
 
